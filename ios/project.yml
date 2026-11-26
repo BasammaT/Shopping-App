@@ -1,0 +1,32 @@
+# Generate the Xcode project with:  brew install xcodegen && xcodegen
+name: ShopApp
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget: { iOS: "15.0" }
+settings:
+  base: { SWIFT_VERSION: "5.9" }
+targets:
+  ShopApp:
+    type: application
+    platform: iOS
+    sources: [ShopApp]
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: com.example.ShopApp }
+    info:
+      path: ShopApp/Info.plist
+      properties:
+        UILaunchScreen: {}
+        API_BASE_URL: "https://fakestoreapi.com"      # change per environment
+        NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
+  ShopAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [ShopAppTests]
+    dependencies: [{ target: ShopApp }]
+    settings:
+      base: { GENERATE_INFOPLIST_FILE: YES }
+schemes:
+  ShopApp:
+    build: { targets: { ShopApp: all } }
+    run: { config: Debug }
+    test: { targets: [ShopAppTests] }

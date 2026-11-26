@@ -1,0 +1,11 @@
+services:
+  backend:
+    build: ./backend
+    ports: ["3000:3000"]
+    env_file: [{ path: .env, required: false }]
+    environment:
+      SMTP_HOST: mailpit
+    depends_on: [mailpit]
+  mailpit:            # local "sales inbox": SMTP on 1025, web UI on http://localhost:8025
+    image: axllent/mailpit
+    ports: ["8025:8025", "1025:1025"]

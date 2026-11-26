@@ -1,36 +1,26 @@
-# Product Catalogue – iOS (SwiftUI) + Node/TypeScript backend
+# Product Catalogue – iOS (Swift + UIKit)
 
 Browse featured/category products, search, view details and send an enquiry that lands in the sales inbox.
 
 | Layer | Choice | Why |
 |---|---|---|
-| Client | iOS, Swift + SwiftUI (iOS 17) | Requested; `@Observable` keeps state code minimal |
-| Backend | Node.js + TypeScript (Express 5, zod) | Typed end-to-end validation, tiny surface, AWS-friendly container |
-| Data source | Fake Store API, **only reachable from the backend** | Behind a `ProductProvider` interface so it can be swapped |
-| Email | SMTP via nodemailer → **Mailpit** locally | Free, no account; SES SMTP works in production by config only |
+| Client | iOS, Swift + UIKit, programmatic (iOS 15+) | Requested; diffable data source + compositional layout keep it small |
+| Data source | Fake Store API, **only reachable from the backend** |
 
 ## Run it (≈5 min)
 
-**Prereqs:** Docker, Xcode 15+, `brew install xcodegen`.
+**Prereqs:** Xcode 15+, `brew install xcodegen`.
 
-```bash
-# 1. Backend + local sales inbox
-cp .env.example .env
-docker compose up --build        # API: http://localhost:3000   Sales inbox: http://localhost:8025
-
-# 2. iOS app
+# 1. iOS app
 cd ios && xcodegen && open ShopApp.xcodeproj   # pick an iPhone simulator, press Run
 ```
 
-The simulator reaches the backend at `http://localhost:3000` (set via `API_BASE_URL` in `ios/project.yml`).
-Submit an enquiry in the app, then open http://localhost:8025 to see the email.
+The simulator reaches the backend at `https://fakestoreapi.com/` (set via `API_BASE_URL` in `ios/project.yml`).
+Submit an enquiry in the app, then open https://fakestoreapi.com/ to see the email.
 
-## Tests
-```bash
-cd backend && npm install && npm test          # API + service tests (12)
+
 # iOS: Cmd+U in Xcode, or
 xcodebuild test -scheme ShopApp -destination 'platform=iOS Simulator,name=iPhone 15'
-```
 
 ## Docs
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) – high-level and low-level design
